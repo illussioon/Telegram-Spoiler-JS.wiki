@@ -1,4 +1,28 @@
-# Первый спойлер
+# Подключение
+
+## npm: ESM, CommonJS и TypeScript
+
+Пока пакета нет в реестре npm. В корне репозитория запустите `npm ci`, `npm run build`, `npm pack`. В своём проекте установите получившийся архив: `npm install ./illussioon-telegram-spoiler-0.2.0.tgz`.
+
+```js
+import { enhanceSpoilers } from '@illussioon/telegram-spoiler';
+import '@illussioon/telegram-spoiler/style.css';
+enhanceSpoilers(); // в браузере, после добавления HTML
+```
+
+Node.js может импортировать пакет без DOM; сам визуальный эффект работает в браузере.
+
+## Один JS-файл
+
+Скачайте [telegram-spoiler.min.js](https://github.com/illussioon/Telegram-Spoiler-JS/blob/main/dist/telegram-spoiler.min.js) и положите рядом с HTML. Стили встроены.
+
+```html
+<span data-spoiler>скрытый текст</span>
+<script src="./telegram-spoiler.min.js"></script>
+<script>TelegramSpoiler.enhanceSpoilers();</script>
+```
+
+## Ручное подключение JS и CSS
 
 Скопируйте два файла: [telegram-spoiler.js](https://github.com/illussioon/Telegram-Spoiler-JS/blob/main/src/telegram-spoiler.js) и [telegram-spoiler.css](https://github.com/illussioon/Telegram-Spoiler-JS/blob/main/src/telegram-spoiler.css). Сборщик и npm не нужны.
 
